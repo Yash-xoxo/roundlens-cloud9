@@ -2,7 +2,7 @@
 
 A tactical scouting desk for the Cloud9 x JetBrains Sky's The Limit Hackathon 2026, Category 1. The prototype visualizes **ability cast origins**, shows the round denominator behind each tendency, and turns a finding into a printable coach brief.
 
-**[Live demo](https://yash-xoxo.github.io/roundlens-cloud9/)** · [Scouting finding](FINDINGS.md) · [Devpost submission draft](SUBMISSION_DRAFT.md)
+**[Live demo](https://yash-xoxo.github.io/roundlens-cloud9/)** · [Video](https://youtu.be/u2mVuMxU3xw) · [Scouting finding](FINDINGS.md) · [Devpost submission draft](SUBMISSION_DRAFT.md)
 
 ## Current status
 
@@ -63,6 +63,6 @@ The official GRID/Cloud9 starter data is proprietary and may be used only under 
 ## Submission work remaining
 
 - Continue using PyCharm on the project and document actual JetBrains work accurately.
-- Record and publish a public YouTube demo under three minutes, then complete the Devpost submission.
+- Complete the Devpost submission with the published demo video and final project details.
 
 The [submission specifics](https://cloud9.devpost.com/details/submission-specifics) and [official rules](https://cloud9.devpost.com/rules) govern the final entry.
