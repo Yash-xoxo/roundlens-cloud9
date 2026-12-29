@@ -48,7 +48,7 @@ We used **PyCharm 2026.3.2** on the project. Its formatter formatted the Python 
 
 ## Links to fill before submission
 
-- Public code repository: **pending publication**
-- Working demo: **pending publication**
+- Public code repository: https://github.com/Yash-xoxo/roundlens-cloud9
+- Working demo: https://yash-xoxo.github.io/roundlens-cloud9/
 - Public YouTube demo (under 3 minutes): **pending recording/upload**
 - Bonus workflow story: [AI_SHOWCASE.md](AI_SHOWCASE.md)
