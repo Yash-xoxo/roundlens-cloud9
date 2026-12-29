@@ -1,0 +1,65 @@
+# RoundLens
+
+A tactical scouting desk for the Cloud9 x JetBrains Sky's The Limit Hackathon 2026, Category 1. The prototype visualizes **ability cast origins**, shows the round denominator behind each tendency, and turns a finding into a printable coach brief.
+
+## Current status
+
+The default interactive dataset is **fully synthetic**. The [aggregate finding](FINDINGS.md) above the filters is from licensed GRID/Cloud9 data and is backed by a local, reproducible exporter. The full event-level export stays on the participant's machine. The application does not infer where an ability landed.
+
+## Run
+
+Requirements: Python 3 for the local static server, Node.js for tests.
+
+```bash
+cd roundlens
+python3 -m http.server 4173
+```
+
+Open `http://localhost:4173`. Run `node --test tests/*.test.js` to test the analysis layer.
+
+## Reproduce the local GRID analysis
+
+After joining the hackathon, clone the [official starter repository](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter) as a sibling of `roundlens/`. Follow its license and keep all source and derived data local. Set up the Python dependency in a virtual environment:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python tools/export_grid.py --series 2934538 2934566 2934574 2972883 --team 'FlyQuest Red' --map haven --output derived-data/flyquest-haven.json
+node tools/verify_finding.mjs derived-data/flyquest-haven.json
+```
+
+The export is ignored by Git. Load it through **Import local analysis** to explore real event-level evidence privately in your own browser. The static public page shows only a small aggregate finding and a synthetic interactive fixture.
+
+## Explore
+
+1. Select opponent, map, ability, player, and side.
+2. Read the top zone frequency as **rounds with at least one cast in that zone / all eligible rounds**. Multiple casts in one round count once toward the numerator.
+3. Hover or focus heatmap cells to see event and round counts; click one to filter the evidence ledger.
+4. Pin the top finding and write a counterplay hypothesis. Print the brief for review.
+5. Import a local `roundlens-analysis-v1` JSON file when an analysis export is available. This stays in the browser and is not uploaded.
+
+## Analysis format
+
+```json
+{
+  "kind": "roundlens-analysis-v1",
+  "sourceType": "local",
+  "sourceLabel": "My local analysis",
+  "rounds": [{ "id": "round-1", "team": "Opponent", "map": "Map", "matchId": "series-1", "roundNumber": 1, "side": "Defense" }],
+  "casts": [{ "id": "cast-1", "roundId": "round-1", "playerName": "Player", "ability": "Tripwire", "x": 0.25, "y": 0.35, "seconds": 24 }]
+}
+```
+
+Coordinates are normalized to the unit square. The six-by-six grid is intentionally schematic and does not use game map art. For official data, production analysis must normalize positions using each map's bounds and preserve source IDs locally for verification.
+
+## Licensed data boundary
+
+The official GRID/Cloud9 starter data is proprietary and may be used only under its [hackathon license](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md). Do not commit or publish feeds, metadata tables, event extracts, or derived datasets. Keep the starter repository beside this project and any analysis exports under ignored `private-data/` or `derived-data/`. Small aggregate results may be shown to judges as allowed by the license.
+
+## Submission work remaining
+
+- Continue using PyCharm on the project and document actual JetBrains work accurately.
+- Publish a public repository and working demo.
+- Record and publish a public YouTube demo under three minutes, then complete the Devpost submission.
+
+The [submission specifics](https://cloud9.devpost.com/details/submission-specifics) and [official rules](https://cloud9.devpost.com/rules) govern the final entry.

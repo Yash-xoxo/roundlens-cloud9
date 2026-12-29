@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e19">
+  <title>RoundLens — tactical scouting desk</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Primary navigation">
+      <div class="brand-icon" aria-hidden="true">R<span>✦</span></div>
+      <div class="rail-stack"><button class="rail-button active" title="Scouting desk" aria-label="Scouting desk">⌗</button><button class="rail-button" id="brief-shortcut" title="Coach brief" aria-label="Coach brief">▤</button></div>
+      <div class="rail-bottom">RL<br><small>01</small></div>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="wordmark">ROUND<span>LENS</span><span class="edition">/ SCOUTING DESK</span></div>
+        <div class="top-actions"><span class="data-badge"><span class="badge-dot"></span> SYNTHETIC DEMO DATA</span><button id="import-button" class="subtle-button">Import local analysis</button></div>
+      </header>
+      <div class="page-content">
+        <section class="intro">
+          <div><p class="eyebrow">MATCH PREPARATION / TACTICAL INTELLIGENCE</p><h1>Find the pattern.<br><em>Plan the answer.</em></h1><p class="lede">Turn ability casts into clear, testable scouting notes. Every tendency shows its evidence and sample size.</p></div>
+          <div class="intro-meta"><div class="live-mark"><span></span> ANALYSIS READY</div><p>Coach workflow<br><strong>01 / Read → 02 / Verify → 03 / Brief</strong></p></div>
+        </section>
+        <section class="real-finding panel" aria-label="Aggregate finding from official match data">
+          <div class="real-finding-copy"><p class="eyebrow">REAL DATA / AGGREGATE RESULT</p><h2>A repeatable turret origin on Haven</h2><p>FlyQuest Red used its turret from normalized zone <strong>D5</strong> in <strong>18 of 40</strong> Haven attack rounds across its three most recent Haven series before facing Cloud9 GC. The same zone appeared in <strong>4 of 10</strong> attack rounds in the Cloud9 GC series.</p><small>Retrospective scouting cue • Cast origin, not turret landing point • Four valid series • GRID/Cloud9 2026 data</small></div>
+          <div class="match-strip" aria-label="Per series occurrence"><div><span>MAY 06</span><b>7 / 15</b></div><div><span>MAY 30</span><b>4 / 13</b></div><div><span>JUN 04</span><b>7 / 12</b></div><div class="holdout"><span>JUL 20 / C9 GC</span><b>4 / 10</b></div></div>
+        </section>
+        <section class="control-panel" aria-label="Analysis filters">
+          <div class="filter"><label for="team-filter">OPPONENT</label><select id="team-filter"></select></div>
+          <div class="filter"><label for="map-filter">MAP</label><select id="map-filter"></select></div>
+          <div class="filter"><label for="ability-filter">ABILITY</label><select id="ability-filter"></select></div>
+          <div class="filter"><label for="player-filter">PLAYER</label><select id="player-filter"></select></div>
+          <div class="filter"><label for="side-filter">SIDE</label><select id="side-filter"><option value="all">Both sides</option><option value="Attack">Attack</option><option value="Defense">Defense</option></select></div>
+          <button id="reset-filters" class="reset-button" title="Reset filters">↺ <span>RESET</span></button>
+        </section>
+        <section class="metrics" aria-label="Evidence summary">
+          <div class="metric"><span>CASTS IN VIEW</span><strong id="cast-count">—</strong><small>with usable positions</small></div>
+          <div class="metric"><span>ROUNDS COVERED</span><strong id="round-count">—</strong><small>across selected matches</small></div>
+          <div class="metric"><span>MAPS ANALYZED</span><strong id="map-count">—</strong><small>unique maps in view</small></div>
+          <div class="metric accent"><span>TOP ZONE FREQUENCY</span><strong id="top-rate">—</strong><small id="top-rate-caption">of eligible rounds</small></div>
+        </section>
+        <section class="analysis-grid">
+          <div class="map-card panel">
+            <div class="panel-heading"><div><p class="eyebrow">01 / SPATIAL READ</p><h2>Cast origin map</h2><p>Positions mark where the player used an ability, not where it landed.</p></div><div class="map-legend"><span class="legend-swatch"></span> LOW <span class="legend-bar"></span> HIGH</div></div>
+            <div class="map-stage"><div class="stage-top"><span id="map-title">ALL MAPS</span><span>CAST ORIGIN / NORMALIZED</span></div><div class="map-grid" id="map-grid" role="group" aria-label="Heatmap of ability cast origins"><div class="map-cross x"></div><div class="map-cross y"></div><div class="map-center">0.5</div><div class="map-label label-a">X−</div><div class="map-label label-b">X+</div><div class="map-label label-spawn">Y+</div><div class="map-label label-approach">Y−</div><div id="heat-cells" class="heat-cells"></div></div><div class="stage-bottom"><span>ORIGIN DENSITY</span><span id="position-note">—</span></div></div>
+            <div class="map-footer"><span>◎ Hover or focus a cell for counts</span><span>6 × 6 spatial bins</span></div>
+          </div>
+          <div class="insight-column">
+            <div class="panel insight-card"><div class="panel-heading"><div><p class="eyebrow">02 / EVIDENCE CHECK</p><h2>Strongest read</h2></div><span class="insight-symbol">✦</span></div><div id="insight-body" class="insight-body"></div><button id="add-brief" class="primary-button">Add to coach brief <span>↗</span></button></div>
+            <div class="panel phase-card"><div class="panel-heading"><div><p class="eyebrow">TIMING SIGNAL</p><h2>When it happens</h2></div></div><div id="phase-bars" class="phase-bars"></div><p class="phase-note">Timing is relative to round start. Compare buckets as counts, not probabilities.</p></div>
+          </div>
+        </section>
+        <section class="bottom-grid">
+          <div class="panel evidence-card"><div class="panel-heading"><div><p class="eyebrow">03 / TRACE THE CLAIM</p><h2>Evidence ledger</h2><p>Inspect the events behind the selected tendency.</p></div><span id="evidence-total" class="pill">— EVENTS</span></div><div class="table-wrap"><table><thead><tr><th>MATCH / ROUND</th><th>PLAYER</th><th>ABILITY</th><th>SIDE</th><th>TIME</th><th>ZONE</th></tr></thead><tbody id="evidence-table"></tbody></table></div></div>
+          <div class="panel brief-card" id="coach-brief"><div class="panel-heading"><div><p class="eyebrow">04 / COACH HANDOFF</p><h2>Coach brief</h2><p>Pin a finding, add a counterplay note, and print it.</p></div></div><div id="brief-empty" class="brief-empty">No finding pinned yet.<br><span>Use “Add to coach brief” above.</span></div><div id="brief-content" hidden><div id="brief-finding" class="brief-finding"></div><label for="counterplay">COUNTERPLAY HYPOTHESIS</label><textarea id="counterplay" placeholder="What should the team test in review or practice?"></textarea><div class="brief-actions"><button id="print-brief" class="primary-button">Print brief ↗</button><button id="clear-brief" class="subtle-button">Clear</button></div></div></div>
+        </section>
+        <footer>ROUNDLENS / A scouting workflow prototype <span id="source-footer">Demo data is synthetic. No real team claims are shown.</span></footer>
+      </div>
+    </main>
+  </div>
+  <input id="local-file" type="file" accept=".json,application/json" hidden>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
