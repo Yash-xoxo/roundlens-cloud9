@@ -16,7 +16,10 @@ function selectOptions(id, values, selected, allLabel) {
 
 function refreshOptions() {
   selectOptions('team-filter', [...new Set(data.rounds.map((r) => r.team))].sort(), filters.team, 'All opponents');
-  selectOptions('map-filter', [...new Set(data.rounds.map((r) => r.map))].sort(), filters.map, 'All maps');
+  const maps = [...new Set(data.rounds.map((r) => r.map))].sort();
+  if (!maps.includes(filters.map)) filters.map = maps[0] || 'all';
+  selectOptions('map-filter', maps, filters.map, 'Choose a map');
+  $('map-filter').querySelector('option[value="all"]').disabled = true;
   selectOptions('ability-filter', [...new Set(data.casts.map((c) => c.ability))].sort(), filters.ability, 'All abilities');
   selectOptions('player-filter', [...new Set(data.casts.map((c) => c.playerName).filter(Boolean))].sort(), filters.player, 'All players');
   $('side-filter').value = filters.side;
@@ -41,7 +44,7 @@ function renderHeatmap(a) {
   }).join('');
   $('map-title').textContent = filters.map === 'all' ? 'COMBINED VIEW' : filters.map.toUpperCase();
   $('position-note').textContent = `${a.casts.length} POSITIONS / ${a.rounds.length} ROUNDS`;
-  document.querySelectorAll('.heat-cell').forEach((button) => button.addEventListener('click', () => renderLedger(a, a.cells.get(button.dataset.key))));
+  document.querySelectorAll('.heat-cell').forEach((button) => button.addEventListener('click', () => renderLedger(a, a.cells.get(button.dataset.key) ?? null)));
 }
 
 function renderLedger(a, cell = a.top) {

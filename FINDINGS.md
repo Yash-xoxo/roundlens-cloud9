@@ -30,6 +30,7 @@ For this analysis, 102 FlyQuest Red Haven rounds and 955 usable casts across bot
 
 - The selected signal was found through exploratory analysis. The Cloud9 GC series is a retrospective check, not an untouched prospective test.
 - The denominator is **all selected Haven attack rounds**, including rounds in which this ability was not used.
+- Casts during the buy phase are excluded. This can omit pre-round utility setup and the reported percentages should not be interpreted as all turret use.
 - Four series are a small sample; the team could change setups, roster, composition, or patch.
 - A cast origin is not the final ability position, and one map bin can contain several tactical micro-locations.
 - This finding alone does not establish causal value for any counterplay.

@@ -54,6 +54,8 @@ The export is ignored by Git. Load it through **Import local analysis** to explo
 
 Coordinates are normalized to the unit square. The six-by-six grid is intentionally schematic and does not use game map art. For official data, production analysis must normalize positions using each map's bounds and preserve source IDs locally for verification.
 
+The GRID exporter counts only casts after freeze time ends and before the round ends. Buy-phase casts are excluded, which can omit pre-round utility setup. Choose a single map before interpreting a spatial zone.
+
 ## Licensed data boundary
 
 The official GRID/Cloud9 starter data is proprietary and may be used only under its [hackathon license](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter/blob/main/LICENSE.md). Do not commit or publish feeds, metadata tables, event extracts, or derived datasets. Keep the starter repository beside this project and any analysis exports under ignored `private-data/` or `derived-data/`. Small aggregate results may be shown to judges as allowed by the license.

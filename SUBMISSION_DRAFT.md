@@ -22,7 +22,7 @@ Tactical preparation can bury a useful pattern under hours of VOD and event logs
 
 ## Real finding
 
-Using the official GRID/Cloud9 dataset, we examined FlyQuest Red's three most recent Haven series before facing Cloud9 GC. On attack, the `turret` ability was cast from normalized zone D5 in 18 of 40 rounds. The same origin zone occurred in 4 of 10 Haven attack rounds in the Cloud9 GC series. Each of the four matches contained the pattern. This is a retrospective scouting cue, not a claim about turret landing locations or counterplay success. See [FINDINGS.md](FINDINGS.md) for per-match counts, method, and limitations.
+Using the official GRID/Cloud9 dataset, we examined FlyQuest Red's three most recent Haven series before facing Cloud9 GC. On attack, the `turret` ability was cast from normalized zone D5 in 18 of 40 rounds. The same origin zone occurred in 4 of 10 Haven attack rounds in the Cloud9 GC series. Each of the four matches contained the pattern. Casts during the buy phase are excluded. This is a retrospective scouting cue, not a claim about turret landing locations or counterplay success. See [FINDINGS.md](FINDINGS.md) for per-match counts, method, and limitations.
 
 ## How we built it
 

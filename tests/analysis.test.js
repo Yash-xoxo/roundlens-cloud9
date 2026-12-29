@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, zoneOf } from '../src/analysis.js';
+import { analyze, evidenceFor, zoneOf } from '../src/analysis.js';
 import { demo } from '../src/demo.js';
 
 test('zone boundaries stay within the six by six grid', () => {
@@ -35,4 +35,10 @@ test('demo fixture has a synthetic, nonempty insight', () => {
   assert.ok(result.top);
   assert.ok(result.rounds.length > 0);
   assert.ok(result.topRate > 0 && result.topRate <= 1);
+});
+
+test('an empty selected heatmap cell has no evidence', () => {
+  const result = analyze(demo, { team: 'Aster', map: 'Meridian', side: 'Defense', ability: 'Tripwire' });
+  assert.ok(evidenceFor(result).length > 0);
+  assert.deepEqual(evidenceFor(result, null), []);
 });
