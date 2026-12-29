@@ -35,7 +35,7 @@ The export is ignored by Git. Load it through **Import local analysis** to explo
 ## Explore
 
 1. Select opponent, map, ability, player, and side.
-2. Read the top zone frequency as **rounds with at least one cast in that zone / all eligible rounds**. Multiple casts in one round count once toward the numerator.
+2. Read the top zone frequency as **rounds with at least one cast in that zone / all selected team/map/side rounds**. Multiple casts in one round count once toward the numerator. The match-by-match strip shows whether the pattern persists across series.
 3. Hover or focus heatmap cells to see event and round counts; click one to filter the evidence ledger.
 4. Pin the top finding and write a counterplay hypothesis. Print the brief for review.
 5. Import a local `roundlens-analysis-v1` JSON file when an analysis export is available. This stays in the browser and is not uploaded.
@@ -47,7 +47,7 @@ The export is ignored by Git. Load it through **Import local analysis** to explo
   "kind": "roundlens-analysis-v1",
   "sourceType": "local",
   "sourceLabel": "My local analysis",
-  "rounds": [{ "id": "round-1", "team": "Opponent", "map": "Map", "matchId": "series-1", "roundNumber": 1, "side": "Defense" }],
+  "rounds": [{ "id": "round-1", "team": "Opponent", "map": "Map", "matchId": "series-1", "matchDate": "2026-12-01", "roundNumber": 1, "side": "Defense" }],
   "casts": [{ "id": "cast-1", "roundId": "round-1", "playerName": "Player", "ability": "Tripwire", "x": 0.25, "y": 0.35, "seconds": 24 }]
 }
 ```

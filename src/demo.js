@@ -11,7 +11,7 @@ for (const team of teams) for (const map of maps) for (let match = 1; match <= 3
   for (let roundNumber = 1; roundNumber <= 18; roundNumber++) {
     const id = `${team}-${map}-${match}-${roundNumber}`;
     const side = roundNumber <= 9 ? 'Defense' : 'Attack';
-    rounds.push({ id, team, map, matchId: `${team}-${map}-${match}`, roundNumber, side });
+    rounds.push({ id, team, map, matchId: `${team}-${map}-${match}`, matchDate: `2026-11-${String(match * 7).padStart(2, '0')}`, roundNumber, side });
     for (let i = 0; i < 2; i++) {
       const ability = abilities[(roundNumber + i) % abilities.length];
       const clustered = team === 'Aster' && map === 'Meridian' && side === 'Defense' && ability === 'Tripwire' && random() < 0.82;

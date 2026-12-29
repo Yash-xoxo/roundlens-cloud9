@@ -50,6 +50,22 @@ function renderLedger(a, cell = a.top) {
   $('evidence-table').innerHTML = rows.length ? rows.map(({cast, round}) => `<tr><td><strong>${escapeHtml(round?.matchId ?? 'Unknown')}</strong><small>ROUND ${round?.roundNumber ?? '—'}</small></td><td>${escapeHtml(cast.playerName ?? '—')}</td><td>${escapeHtml(cast.ability)}</td><td>${escapeHtml(round?.side ?? '—')}</td><td>${Math.round(cast.seconds)}s</td><td><span class="zone-chip">${cell.label}</span></td></tr>`).join('') : '<tr><td colspan="6" class="empty-table">No events in this view.</td></tr>';
 }
 
+function renderStability(a) {
+  const byMatch = new Map();
+  for (const round of a.rounds) {
+    if (!byMatch.has(round.matchId)) byMatch.set(round.matchId, { id: round.matchId, date: round.matchDate || '', rounds: 0, zoneRounds: 0 });
+    const item = byMatch.get(round.matchId);
+    item.rounds++;
+    if (a.top?.roundIds.has(round.id)) item.zoneRounds++;
+  }
+  const matches = [...byMatch.values()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  $('stability-total').textContent = `${matches.length} MATCHES`;
+  $('stability-bars').innerHTML = matches.length ? matches.map((match) => {
+    const rate = Math.round(match.zoneRounds / match.rounds * 100);
+    return `<div class="stability-item"><div><strong>${escapeHtml(match.id)}</strong><small>${escapeHtml(match.date || 'MATCH')}</small></div><div class="stability-track"><div style="width:${rate}%"></div></div><span>${match.zoneRounds} / ${match.rounds}</span><b>${rate}%</b></div>`;
+  }).join('') : '<p class="stability-empty">No matches in the selected view.</p>';
+}
+
 function render() {
   current = analyze(data, filters);
   const a = current;
@@ -65,6 +81,7 @@ function render() {
   const max = Math.max(1, ...Object.values(a.phaseCounts));
   $('phase-bars').innerHTML = Object.entries(a.phaseCounts).map(([phase, n]) => `<div class="phase-row"><span>${phase}</span><div class="bar-track"><div style="width:${n / max * 100}%"></div></div><strong>${n}</strong></div>`).join('');
   renderLedger(a);
+  renderStability(a);
 }
 
 for (const [id, key] of [['team-filter','team'],['map-filter','map'],['ability-filter','ability'],['player-filter','player'],['side-filter','side']]) {

@@ -102,6 +102,7 @@ def export(data_dir: Path, series_ids: set[str], team_name: str, map_name: str) 
         row for row in read_csv(data_dir / "meta/rosters.csv")
         if row["title"] == "val" and row["game_id"] in games
     ]
+    series_dates = {row["series_id"]: row["scheduled_start"][:10] for row in read_csv(data_dir / "val/series.csv")}
     player_teams = {(row["game_id"], row["player_id"]): row["team_id"] for row in rosters}
     player_names = {(row["game_id"], row["player_id"]): row["player_name"] for row in rosters}
     team_names = {
@@ -137,6 +138,7 @@ def export(data_dir: Path, series_ids: set[str], team_name: str, map_name: str) 
                     "team": team_names[(game_id, team_id)],
                     "map": games[game_id]["map"].title(),
                     "matchId": record["series_id"],
+                    "matchDate": series_dates.get(record["series_id"], ""),
                     "roundNumber": number,
                     "side": side,
                 })
