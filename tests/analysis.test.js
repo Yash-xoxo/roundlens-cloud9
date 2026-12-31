@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { analyze, evidenceFor, zoneOf } from '../src/analysis.js';
 import { demo } from '../src/demo.js';
+import { summarizeSeries } from '../src/public-evidence.js';
 
 test('zone boundaries stay within the six by six grid', () => {
   assert.equal(zoneOf({ x: 0, y: 0 }).label, 'A1');
@@ -41,4 +42,16 @@ test('an empty selected heatmap cell has no evidence', () => {
   const result = analyze(demo, { team: 'Aster', map: 'Meridian', side: 'Defense', ability: 'Tripwire' });
   assert.ok(evidenceFor(result).length > 0);
   assert.deepEqual(evidenceFor(result, null), []);
+});
+
+test('public aggregates preserve pre-match and Cloud9 comparison', () => {
+  const previous = summarizeSeries('before');
+  const cloud9 = summarizeSeries('cloud9');
+  const all = summarizeSeries('all');
+  assert.equal(previous.rounds, 40);
+  assert.equal(previous.cells.D5, 18);
+  assert.equal(cloud9.rounds, 10);
+  assert.equal(cloud9.cells.D5, 4);
+  assert.equal(all.rounds, 50);
+  assert.equal(all.cells.D5, 22);
 });

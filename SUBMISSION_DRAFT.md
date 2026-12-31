@@ -14,7 +14,7 @@ Category 1: VALORANT Tactical Scouting, Utility Placement & Operator Profiler
 
 ## What it does
 
-RoundLens turns official match telemetry into a visual scouting workflow. A coach can filter by opponent, map, side, player, and ability; see a normalized cast-origin heatmap; check how many distinct rounds support each hotspot; inspect the underlying events locally; and pin a finding into a printable coach brief with a counterplay hypothesis. The public interactive page uses clearly labeled synthetic data. The participant can import a local analysis export of licensed GRID data in their browser; that file is never uploaded.
+RoundLens turns official match telemetry into a visual scouting workflow. Its public evidence explorer lets a judge inspect real aggregate round counts and compare three earlier matches with Cloud9 GC. A separate workspace lets a coach filter by opponent, map, side, player, and ability; see a normalized cast-origin heatmap; check how many distinct rounds support each hotspot; inspect the underlying events locally; and pin a finding into a printable coach brief with a counterplay hypothesis. This workspace defaults to clearly labeled synthetic data. The participant can import a local analysis export of licensed GRID data in their browser; that file is never uploaded.
 
 ## Why we built it
 

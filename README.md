@@ -6,7 +6,7 @@ A tactical scouting desk for the Cloud9 x JetBrains Sky's The Limit Hackathon 20
 
 ## Current status
 
-The default interactive dataset is **fully synthetic**. The [aggregate finding](FINDINGS.md) above the filters is from licensed GRID/Cloud9 data and is backed by a local, reproducible exporter. The full event-level export stays on the participant's machine. The application does not infer where an ability landed.
+The interactive evidence explorer contains a small set of **real aggregate round counts** from the [GRID/Cloud9 finding](FINDINGS.md), backed by a local, reproducible exporter. It allows judges to compare previous matches with the Cloud9 GC match without downloading the event files. The separate full scouting workspace defaults to **synthetic data**. The event-level export stays on the participant's machine. The application does not infer where an ability landed.
 
 ## Run
 
@@ -34,11 +34,12 @@ The export is ignored by Git. Load it through **Import local analysis** to explo
 
 ## Explore
 
-1. Select opponent, map, ability, player, and side.
-2. Read the top zone frequency as **rounds with at least one cast in that zone / all selected team/map/side rounds**. Multiple casts in one round count once toward the numerator. The match-by-match strip shows whether the pattern persists across series.
-3. Hover or focus heatmap cells to see event and round counts; click one to filter the evidence ledger.
-4. Pin the top finding and write a counterplay hypothesis. Print the brief for review.
-5. Import a local `roundlens-analysis-v1` JSON file when an analysis export is available. This stays in the browser and is not uploaded.
+1. Use the real evidence explorer to select a match scope and a grid cell. Each value is a count of rounds in which the turret was cast from that zone.
+2. In the separate interactive workspace, select opponent, map, ability, player, and side.
+3. Read the top zone frequency as **rounds with at least one cast in that zone / all selected team/map/side rounds**. Multiple casts in one round count once toward the numerator. The match-by-match strip shows whether the pattern persists across series.
+4. Hover or focus heatmap cells to see event and round counts; click one to filter the evidence ledger.
+5. Pin the top finding and write a counterplay hypothesis. Print the brief for review.
+6. Import a local `roundlens-analysis-v1` JSON file when an analysis export is available. This stays in the browser and is not uploaded.
 
 ## Analysis format
 

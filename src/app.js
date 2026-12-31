@@ -1,5 +1,6 @@
 import { analyze, evidenceFor, BINS } from './analysis.js';
 import { demo } from './demo.js';
+import { summarizeSeries } from './public-evidence.js';
 
 let data = demo;
 let filters = { team: 'Aster', map: 'Meridian', ability: 'Tripwire', player: 'all', side: 'Defense' };
@@ -7,6 +8,24 @@ let current = null;
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => new Intl.NumberFormat('en-US').format(n);
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let realZone = 'D5';
+function renderPublicEvidence() {
+  const summary = summarizeSeries($('real-series').value);
+  const maximum = Math.max(1, ...Object.values(summary.cells));
+  $('real-grid').innerHTML = Array.from({ length: 36 }, (_, index) => {
+    const zone = `${String.fromCharCode(65 + index % 6)}${Math.floor(index / 6) + 1}`;
+    const count = summary.cells[zone] || 0;
+    return `<button class="real-cell ${zone === realZone ? 'selected' : ''}" style="--density:${count / maximum}" data-zone="${zone}" aria-label="Zone ${zone}, ${count} rounds" aria-pressed="${zone === realZone}"><span>${zone}</span><strong>${count || '·'}</strong></button>`;
+  }).join('');
+  const count = summary.cells[realZone] || 0;
+  $('real-zone-title').textContent = `Zone ${realZone}`;
+  $('real-zone-count').textContent = `${count} / ${summary.rounds} attack rounds · ${summary.rounds ? Math.round(100 * count / summary.rounds) : 0}%`;
+  $('real-zone-detail').textContent = `${summary.series.length} ${summary.series.length === 1 ? 'match' : 'matches'} in the selected scope. Buy-phase casts are excluded.`;
+  document.querySelectorAll('.real-cell').forEach(button => button.addEventListener('click', () => { realZone = button.dataset.zone; renderPublicEvidence(); }));
+}
+$('real-series').addEventListener('change', renderPublicEvidence);
+renderPublicEvidence();
 
 function selectOptions(id, values, selected, allLabel) {
   const el = $(id);
@@ -112,6 +131,7 @@ $('local-file').addEventListener('change', async (event) => {
     filters = { team:'all', map:'all', ability:'all', player:'all', side:'all' };
     refreshOptions(); render();
     document.querySelector('.data-badge').innerHTML = '<span class="badge-dot"></span> LOCAL ANALYSIS LOADED';
+    $('interactive-source').textContent = 'INTERACTIVE WORKSPACE / LOCAL ANALYSIS LOADED';
     $('source-footer').textContent = `${data.sourceLabel} is loaded locally in this browser. Do not publish licensed event exports.`;
   } catch (error) { window.alert(`Could not import file: ${error.message}`); }
   event.target.value = '';
